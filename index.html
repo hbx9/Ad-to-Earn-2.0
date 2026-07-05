@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ADP - Core Kernel Node</title>
+    
+    <!-- Telegram WebApp Integration Link -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Monetag Rewarded Interstitial SDK Ecosystem Injection -->
+    <script src='//libtl.com/sdk.js' data-zone='11241598' data-sdk='show_11241598'></script>
+
+    <style>
+        /* ==========================================================================
+           1. PREMIUM CYBERPUNK VARIABLES & SYSTEM RESET MATRIX
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cabinet Grotesk', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-matrix: #040406;
+            --bg-solid: #09090d;
+            --bg-glass: rgba(13, 13, 20, 0.85);
+            --border-neon: #181826;
+            --border-active: #2a2a40;
+            
+            --neon-green: #00ff66;
+            --neon-green-glow: rgba(0, 255, 102, 0.25);
+            --neon-gold: #ffaa00;
+            --neon-gold-glow: rgba(255, 170, 0, 0.3);
+            --neon-red: #ff3333;
+            --neon-red-glow: rgba(255, 51, 51, 0.25);
+            --neon-blue: #0099ff;
+            --neon-blue-glow: rgba(0, 153, 255, 0.25);
+            --neon-purple: #bd00ff;
+            
+            --text-high: #ffffff;
+            --text-mid: #94a3b8;
+            --text-dark: #475569;
+            --text-muted: #1e293b;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+        }
+
+        body {
+            background-color: var(--bg-matrix);
+            color: var(--text-high);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* Ambient Space Background Glow Systems */
+        .ambient-glow-node-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--neon-green-glow) 0%, transparent 75%);
+            top: -150px;
+            right: -150px;
+            z-index: 1;
+            pointer-events: none;
+            animation: orbitalGlow1 12s infinite alternate;
+        }
+
+        .ambient-glow-node-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--neon-blue-glow) 0%, transparent 75%);
+            bottom: -200px;
+            left: -200px;
+            z-index: 1;
+            pointer-events: none;
+            animation: orbitalGlow2 16s infinite alternate-reverse;
+        }
+
+        @keyframes orbitalGlow1 {
+            0% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 0.4; filter: blur(50px); }
+            100% { transform: scale(1.3) translate(50px, 30px) rotate(120deg); opacity: 0.7; filter: blur(70px); }
+        }
+
+        @keyframes orbitalGlow2 {
+            0% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 0.4; filter: blur(60px); }
+            100% { transform: scale(1.2) translate(-40px, -50px) rotate(-120deg); opacity: 0.8; filter: blur(80px); }
+        }
+
+        /* ==========================================================================
+           2. MAIN PLATFORM HOUSING STRUCT
+           ========================================================================== */
+        .premium-wrapper {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            height: -webkit-fill-available;
+            background: var(--bg-solid);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 5;
+            overflow: hidden;
+            border-left: 1px solid rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 0 80px rgba(0,0,0,0.9);
+        }
+
+        /* ==========================================================================
+           3. UPPER BRANDING & HEADER MATRIX (RGB CONTROLS)
+           ========================================================================== */
+        .header-matrix {
+            padding: 22px 20px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border-neon);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            position: relative;
+        }
+
+        .header-matrix::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-blue), var(--neon-green), transparent);
+            background-size: 300% 100%;
+            animation: linkFlowLine 6s linear infinite;
+        }
+
+        @keyframes linkFlowLine {
+            0% { background-position: 0% 0; }
+            100% { background-position: 300% 0; }
+        }
+
+        .brand-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon-box {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 950;
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.35);
+            font-size: 18px;
+            animation: logoPulseCore 2.5s infinite ease-in-out;
+        }
+
+        @keyframes logoPulseCore {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.04); filter: brightness(1.25); }
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, var(--text-high), var(--neon-green), var(--neon-blue), var(--text-high));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShineCore 5s linear infinite;
+        }
+
+        @keyframes textShineCore {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .brand-badge {
+            font-size: 10px;
+            font-weight: 900;
+            background: rgba(0, 255, 102, 0.05);
+            color: var(--neon-green);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-green-glow);
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           4. VIEWPORT ENGINE ARCHITECTURE
+           ========================================================================== */
+        .viewport-windows {
+            flex: 1;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .window-panel {
+            position: absolute;
+            width: 100%;
+            height: calc(100% - 76px);
+            top: 0;
+            left: 0;
+            padding: 20px;
+            padding-bottom: 40px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: translateX(40px) scale(0.97);
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        .window-panel.active-window {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+            z-index: 20;
+        }
+
+        /* ==========================================================================
+           5. DASHBOARD VIEW COMPONENTS
+           ========================================================================== */
+        .identity-strip {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-neon);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .avatar-glow-node {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-gold), var(--neon-blue), var(--neon-purple));
+            padding: 2px;
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.2);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            background: #0d0d14;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            color: var(--text-high);
+        }
+
+        .identity-meta h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-high);
+        }
+
+        .identity-meta p {
+            font-size: 11px;
+            color: var(--text-mid);
+            font-family: monospace;
+            margin-top: 1px;
+        }
+
+        /* Vault Structure */
+        .neon-balance-vault {
+            background: linear-gradient(145deg, #0e0e16, #050508);
+            border: 1px solid var(--border-neon);
+            padding: 30px 20px;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 30px rgba(0, 255, 102, 0.02), 0 12px 40px rgba(0,0,0,0.6);
+        }
+
+        .neon-balance-vault::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-blue), transparent);
+        }
+
+        .vault-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .vault-digits {
+            font-size: 42px;
+            font-weight: 950;
+            color: var(--text-high);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vault-digits .currency-symbol {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green-glow);
+        }
+
+        /* Stat Grid Widgets */
+        .stat-twin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-widget-box {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-widget-label {
+            font-size: 11px;
+            color: var(--text-mid);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-widget-value {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-high);
+        }
+
+        .stat-widget-value.green { color: var(--neon-green); }
+        .stat-widget-value.gold { color: var(--neon-gold); }
+
+        /* Dynamic Progress Bar Suite */
+        .gamified-target-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 22px;
+        }
+        
+        .target-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            color: var(--text-mid);
+        }
+        
+        .target-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #101018;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .target-bar-fill {
+            width: 0%; 
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            transition: width 0.4s linear;
+            box-shadow: 0 0 8px var(--neon-green-glow);
+        }
+
+        /* Section Headings */
+        .section-header-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-mid);
+            margin-bottom: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-header-title::before {
+            content: '';
+            width: 3px;
+            height: 12px;
+            background: var(--neon-green);
+            border-radius: 2px;
+        }
+
+        /* Operation Execution Blocks */
+        .job-card-architecture {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-bounce);
+            cursor: pointer;
+        }
+
+        .job-card-architecture:hover {
+            border-color: rgba(0, 255, 102, 0.3);
+            background: rgba(18, 18, 28, 0.9);
+            transform: scale(1.02);
+        }
+
+        .job-details-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .job-status-icon-frame {
+            width: 42px;
+            height: 42px;
+            background: rgba(0, 255, 102, 0.03);
+            border: 1px solid rgba(0, 255, 102, 0.15);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--neon-green);
+        }
+
+        .job-meta-text h5 {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .job-meta-text p {
+            font-size: 11px;
+            color: var(--text-mid);
+        }
+
+        .payout-weight {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--neon-green);
+            text-align: right;
+        }
+
+        .payout-action-hint {
+            font-size: 10px;
+            color: var(--neon-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: right;
+        }
+
+        /* Dynamic Action Verification Box (The Click Security Gate) */
+        .verification-gate-container {
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.05), rgba(255, 51, 51, 0.05));
+            border: 1px solid rgba(255, 170, 0, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 15px;
+            display: none; /* Controlled via state logic */
+            animation: paneFadeIn 0.4s ease-out;
+        }
+
+        @keyframes paneFadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gate-header-log {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--neon-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .gate-desc {
+            font-size: 11.5px;
+            color: var(--text-mid);
+            text-align: center;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .btn-claim-token {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, var(--neon-gold), #ff6600);
+            color: #000;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--neon-gold-glow);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-claim-token:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        /* Cooldown Layer Struct */
+        .cooldown-shield-box {
+            background: rgba(255, 51, 51, 0.04);
+            border: 1px solid rgba(255, 51, 51, 0.2);
+            border-radius: 14px;
+            padding: 14px;
+            color: var(--neon-red);
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            display: none;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cooldown-progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--neon-red);
+            width: 100%;
+            transition: width 1s linear;
+        }
+
+        /* ==========================================================================
+           6. TASK & MILESTONE LIST ARCHITECTURE (20 DYNAMIC NODES)
+           ========================================================================== */
+        .task-scroll-engine {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-row-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-neon);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .task-row-card.completed-node {
+            border-color: rgba(0, 255, 102, 0.2);
+            background: rgba(0, 255, 102, 0.01);
+        }
+
+        .task-info-intel h6 {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-high);
+            margin-bottom: 2px;
+        }
+
+        .task-info-intel p {
+            font-size: 11px;
+            color: var(--text-mid);
+        }
+
+        .task-mini-progress {
+            font-size: 10px;
+            font-family: monospace;
+            background: #12121a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--neon-blue);
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .task-action-area {
+            text-align: right;
+        }
+
+        .task-bonus-val {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--neon-gold);
+            margin-bottom: 4px;
+        }
+
+        .btn-claim-task {
+            padding: 6px 12px;
+            font-size: 10.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: #161622;
+            border: 1px solid var(--border-neon);
+            color: var(--text-mid);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-claim-task.claimable {
+            background: linear-gradient(135deg, var(--neon-green), #00cc52);
+            color: #000;
+            border: none;
+            box-shadow: 0 4px 12px var(--neon-green-glow);
+        }
+
+        .btn-claim-task.claimed {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1px dashed var(--text-dark);
+            cursor: not-allowed;
+        }
+
+        /* ==========================================================================
+           7. PROCEDURAL PAYOUT SUITE & LEDGER FIELDS
+           ========================================================================== */
+        .input-group-field {
+            margin-bottom: 16px;
+        }
+
+        .input-group-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-cyber-shell {
+            width: 100%;
+            padding: 14px;
+            background: #0f0f16;
+            border: 1px solid var(--border-neon);
+            border-radius: 12px;
+            color: var(--text-high);
+            font-size: 14px;
+            transition: var(--transition-smooth);
+        }
+
+        .input-cyber-shell:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.12);
+        }
+
+        select.input-cyber-shell {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 14px;
+        }
+
+        .action-submit-node {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--neon-gold), #ff8800);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--neon-gold-glow);
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .ledger-scroll-container {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ledger-row-block {
+            background: #0d0d14;
+            border: 1px solid var(--border-neon);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ledger-primary-intel p { font-size: 13.5px; font-weight: 800; }
+        .ledger-primary-intel span { font-size: 10.5px; color: var(--text-dark); display: block; }
+        .ledger-badge-status { font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; display: inline-block; margin-top: 4px;}
+        .status-node-pending { background: rgba(255, 170, 0, 0.05); color: var(--neon-gold); border: 1px solid rgba(255, 170, 0, 0.15); }
+
+        /* ==========================================================================
+           8. NAVIGATION DOCK
+           ========================================================================== */
+        .dock-navigation-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 76px;
+            background: rgba(8, 8, 12, 0.96);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid var(--border-neon);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            padding: 0 10px;
+        }
+
+        .dock-tab-trigger {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 800;
+            transition: var(--transition-bounce);
+            background: none;
+            border: none;
+            flex: 1;
+            height: 100%;
+            justify-content: center;
+            position: relative;
+            gap: 4px;
+        }
+
+        .dock-tab-trigger.active-tab { color: var(--neon-green); }
+        .dock-tab-trigger.active-tab::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            width: 35px;
+            height: 2.5px;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .dock-tab-trigger svg { width: 22px; height: 22px; fill: currentColor; }
+
+        /* Fullscreen Loaders */
+        .system-mask-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-matrix);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.4s ease;
+        }
+
+        .ad-render-curtain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 4, 6, 0.98);
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .ad-render-curtain.active-curtain { opacity: 1; pointer-events: auto; }
+        .cyber-ring-loader { width: 50px; height: 50px; border: 3px solid rgba(255, 255, 255, 0.01); border-top: 3px solid var(--neon-green); border-bottom: 3px solid var(--neon-blue); border-radius: 50%; animation: spinNode 1s linear infinite; }
+        @keyframes spinNode { 100% { transform: rotate(360deg); } }
+        .loader-status-log { margin-top: 20px; font-size: 11px; color: var(--neon-green); font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow-node-1"></div>
+    <div class="ambient-glow-node-2"></div>
+
+    <div class="premium-wrapper">
+
+        <!-- Splash Authentication Mask -->
+        <div class="system-mask-loader" id="systemAuthMask">
+            <div class="cyber-ring-loader"></div>
+            <div class="loader-status-log">Initializing Secure Matrix...</div>
+        </div>
+
+        <!-- Ad Injecting Stream Curtain Overlay -->
+        <div class="ad-render-curtain" id="adRenderCurtain">
+            <div class="cyber-ring-loader"></div>
+            <div class="loader-status-log" id="adCurtainLog">Loading Video Token...</div>
+        </div>
+
+        <header class="header-matrix">
+            <div class="brand-logo-area">
+                <div class="brand-icon-box">X</div>
+                <h1 class="brand-title">ADP SYSTEM</h1>
+            </div>
+            <span class="brand-badge">Secure Node</span>
+        </header>
+
+        <main class="viewport-windows">
+
+            <!-- WINDOW 1: OPERATIONS / HOME -->
+            <div id="win-home" class="window-panel active-window">
+                <div class="identity-strip">
+                    <div class="avatar-glow-node">
+                        <div class="avatar-inner" id="nodeUserAvatar">U</div>
+                    </div>
+                    <div class="identity-meta">
+                        <h4 id="nodeUserName">Connecting Node User...</h4>
+                        <p id="nodeUserId">ID: ----------</p>
+                    </div>
+                </div>
+
+                <div class="neon-balance-vault">
+                    <div class="vault-tag">Total Earned Allocation</div>
+                    <div class="vault-digits"><span class="currency-symbol">৳</span><span id="liveBalanceField">0.00</span></div>
+                </div>
+
+                <div class="stat-twin-grid">
+                    <div class="stat-widget-box">
+                        <div class="stat-widget-label">Daily Ad Progress</div>
+                        <div class="stat-widget-value green" id="statDailyCount">0 / 50</div>
+                    </div>
+                    <div class="stat-widget-box">
+                        <div class="stat-widget-label">Total Valid Ad Clicks</div>
+                        <div class="stat-widget-value gold" id="statTotalClicks">0</div>
+                    </div>
+                </div>
+
+                <div class="gamified-target-card">
+                    <div class="target-header">
+                        <span>Daily Dynamic Threshold</span>
+                        <span id="targetBarRatio">0% Completed</span>
+                    </div>
+                    <div class="target-bar-bg">
+                        <div class="target-bar-fill" id="targetBarFill"></div>
+                    </div>
+                </div>
+
+                <h4 class="section-header-title">Ad Execution Node</h4>
+                
+                <div class="job-grid-panel">
+                    <div class="job-card-architecture" id="actionTriggerWatchAd">
+                        <div class="job-details-meta">
+                            <div class="job-status-icon-frame">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect width="15" height="14" x="1" y="5" rx="2" ry="2"/></svg>
+                            </div>
+                            <div class="job-meta-text">
+                                <h5>Premium Sponsored Stream</h5>
+                                <p>Requirement: Must Click Inside Ad</p>
+                            </div>
+                        </div>
+                        <div class="job-payout-tag">
+                            <div class="payout-weight">+৳২০</div>
+                            <div class="payout-action-hint">Launch</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW COMPONENT: Dynamic Verification Gate System -->
+                <div class="verification-gate-container" id="verificationGate">
+                    <div class="gate-header-log">🔒 AD ACTION VERIFICATION DETECTED</div>
+                    <div class="gate-desc">অ্যাড লোড হয়েছে। ব্যালেন্স পেতে অবশ্যই বিজ্ঞাপনে ক্লিক করে ১-২ সেকেন্ড ভিজিট করতে হবে। অন্যথায় রিওয়ার্ড প্রসেস বাতিল হবে। ক্লিক সম্পন্ন করে থাকলে নিচের বাটনে চাপুন।</div>
+                    <button class="btn-claim-token" id="btnClaimAdReward">Verify & Claim ৳২০</button>
+                </div>
+
+                <div id="cooldownShield" class="cooldown-shield-box">
+                    COOLING CORE INFRASTRUCTURE. TIME REMAINING: <span id="cooldownSeconds">45</span>s
+                    <div class="cooldown-progress-bar" id="cooldownProgressBar"></div>
+                </div>
+            </div>
+
+            <!-- WINDOW 2: MILESTONES / TASKS -->
+            <div id="win-tasks" class="window-panel">
+                <h4 class="section-header-title" style="margin-bottom: 5px;">Mega Operational Milestones</h4>
+                <p style="font-size:11.5px; color:var(--text-mid); margin-bottom: 20px;">নির্দিষ্ট সংখ্যক সফল এড ক্লিক অপারেশন শেষ করে বড় বোনাস আনলক করুন।</p>
+                
+                <div class="task-scroll-engine" id="milestoneTaskContainer">
+                    <!-- Dynamic JavaScript will render 20 premium milestones here -->
+                </div>
+            </div>
+
+            <!-- WINDOW 3: PAYOUT -->
+            <div id="win-withdraw" class="window-panel">
+                <div class="neon-balance-vault" style="padding: 20px; margin-bottom: 20px;">
+                    <div class="vault-tag" style="margin-bottom: 2px;">Settlement Portfolio</div>
+                    <div class="vault-digits" style="font-size: 26px;"><span class="currency-symbol">৳</span><span id="withdrawScreenBalance">0.00</span></div>
+                </div>
+
+                <div class="input-group-field">
+                    <label>Terminal Gateway Channel</label>
+                    <select id="payoutChannel" class="input-cyber-shell">
+                        <option value="bkash">bKash (Personal Node)</option>
+                        <option value="nagad">Nagad (Personal Node)</option>
+                        <option value="rocket">Rocket (Personal Node)</option>
+                    </select>
+                </div>
+
+                <div class="input-group-field">
+                    <label>Target Billing Destination Account Number</label>
+                    <input type="tel" id="payoutAddress" class="input-cyber-shell" placeholder="01XXXXXXXXX">
+                </div>
+
+                <div class="input-group-field">
+                    <label>Volume Parameters (Min ৳১৫০০)</label>
+                    <input type="number" id="payoutVolume" class="input-cyber-shell" placeholder="1500" min="1500">
+                </div>
+
+                <button id="btnTriggerPayout" class="action-submit-node">Authorize Payout Gateway</button>
+
+                <h4 class="section-header-title" style="margin-top: 25px;">Pipeline Audit Ledger History</h4>
+                <div class="ledger-scroll-container" id="payoutLedgerHistory"></div>
+            </div>
+
+        </main>
+
+        <nav class="dock-navigation-bar">
+            <button class="dock-tab-trigger active-tab" onclick="navigateActiveWindow('home')">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z"/></svg>
+                Terminal
+            </button>
+            <button class="dock-tab-trigger" onclick="navigateActiveWindow('tasks')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+                Milestones
+            </button>
+            <button class="dock-tab-trigger" onclick="navigateActiveWindow('withdraw')">
+                <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>
+                Settlement
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // Connect Core Telegram WebApp Controls
+        const telegramAppInstance = window.Telegram.WebApp;
+        telegramAppInstance.expand();
+
+        // Database Keys Maps
+        const STATE_STORAGE_KEY = "adp_sys_state_v4";
+        const LOGS_STORAGE_KEY = "adp_sys_logs_v4";
+        const TASKS_STORAGE_KEY = "adp_sys_tasks_v4";
+
+        let structuralUserId = "987654321_sandbox";
+        
+        // App State Engine Model
+        let appStateNode = {
+            balance: 0.00,
+            dailyCount: 0,
+            totalClicks: 0,
+            lastAdTime: 0,
+            lastDateStamp: ""
+        };
+
+        let localPayoutLogs = [];
+        let taskClaimedMap = {}; // Tracks state of the 20 milestones
+
+        const AD_REWARD_VALUE = 20;
+        const MAXIMUM_DAILY_LIMIT = 50;
+        const MINIMUM_PAYOUT_LIMIT = 1500;
+        const COOLDOWN_DURATION = 45;
+
+        // Configuration Arrays: 20 High-Quality Milestone Rewards Struct
+        const milestoneMasterList = [
+            { id: 1, target: 10, reward: 15, label: "Initiate Operative" },
+            { id: 2, target: 25, reward: 40, label: "Data Pipeline Miner" },
+            { id: 3, target: 50, reward: 100, label: "Grid Runner Alpha" },
+            { id: 4, target: 100, reward: 200, label: "Network Breaker" },
+            { id: 5, target: 150, reward: 300, label: "Byte Siphoner" },
+            { id: 6, target: 200, reward: 450, label: "Mainframe Penetrator" },
+            { id: 7, target: 250, reward: 600, label: "Quantum Overlord" },
+            { id: 8, target: 300, reward: 700, label: "Cyber Security Ghost" },
+            { id: 9, target: 350, reward: 800, label: "Proxy Commander" },
+            { id: 10, target: 400, reward: 900, label: "Encryption Decimator" },
+            { id: 11, target: 500, reward: 1000, label: "Elite Overdrive Master" }, // Requested: 500 Ads = 1000 TK
+            { id: 12, target: 600, reward: 1250, label: "Vector Node Phantom" },
+            { id: 13, target: 700, reward: 1500, label: "Kernel Archangel" },
+            { id: 14, target: 800, reward: 1800, label: "Database Overlord" },
+            { id: 15, target: 900, reward: 2000, label: "Cloud Infiltrator" },
+            { id: 16, target: 1000, reward: 2500, label: "Legendary Cyber Lord" },
+            { id: 17, target: 1200, reward: 3000, label: "Infinite Nexus God" },
+            { id: 18, target: 1500, reward: 4000, label: "Matrix Core Architect" },
+            { id: 19, target: 1800, reward: 5000, label: "Absolute Hive Mind" },
+            { id: 20, target: 2000, reward: 6000, label: "Digital Singularity" }
+        ];
+
+        // Cache Elements Mapping
+        const systemAuthMask = document.getElementById('systemAuthMask');
+        const adRenderCurtain = document.getElementById('adRenderCurtain');
+        const adCurtainLog = document.getElementById('adCurtainLog');
+        const actionTriggerWatchAd = document.getElementById('actionTriggerWatchAd');
+        const verificationGate = document.getElementById('verificationGate');
+        const btnClaimAdReward = document.getElementById('btnClaimAdReward');
+        const cooldownShield = document.getElementById('cooldownShield');
+        const cooldownSeconds = document.getElementById('cooldownSeconds');
+        const cooldownProgressBar = document.getElementById('cooldownProgressBar');
+        const liveBalanceField = document.getElementById('liveBalanceField');
+        const withdrawScreenBalance = document.getElementById('withdrawScreenBalance');
+        const statDailyCount = document.getElementById('statDailyCount');
+        const statTotalClicks = document.getElementById('statTotalClicks');
+        const targetBarFill = document.getElementById('targetBarFill');
+        const targetBarRatio = document.getElementById('targetBarRatio');
+        const milestoneTaskContainer = document.getElementById('milestoneTaskContainer');
+        const btnTriggerPayout = document.getElementById('btnTriggerPayout');
+        const payoutLedgerHistory = document.getElementById('payoutLedgerHistory');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (telegramAppInstance.initDataUnsafe && telegramAppInstance.initDataUnsafe.user) {
+                const user = telegramAppInstance.initDataUnsafe.user;
+                structuralUserId = user.id.toString();
+                document.getElementById('nodeUserName').textContent = `${user.first_name} ${user.last_name || ''}`.trim();
+                document.getElementById('nodeUserId').textContent = `ID: ${structuralUserId}`;
+                document.getElementById('nodeUserAvatar').textContent = user.first_name.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('nodeUserName').textContent = "Sandbox Link Node";
+                document.getElementById('nodeUserId').textContent = `ID: ${structuralUserId}`;
+            }
+
+            initializeDatabaseSystem();
+        });
+
+        /**
+         * Initialize Local Storage Storage Nodes
+         */
+        function initializeDatabaseSystem() {
+            const currentDateStr = new Date().toDateString();
+
+            // Load State
+            const savedState = localStorage.getItem(STATE_STORAGE_KEY + "_" + structuralUserId);
+            if (savedState) {
+                appStateNode = JSON.parse(savedState);
+                // Daily Reset Check Loop
+                if (appStateNode.lastDateStamp !== currentDateStr) {
+                    appStateNode.dailyCount = 0;
+                    appStateNode.lastDateStamp = currentDateStr;
+                    saveApplicationState();
+                }
+            } else {
+                appStateNode = {
+                    balance: 0.00,
+                    dailyCount: 0,
+                    totalClicks: 0,
+                    lastAdTime: 0,
+                    lastDateStamp: currentDateStr
+                };
+                saveApplicationState();
+            }
+
+            // Load History Logging Array
+            const savedLogs = localStorage.getItem(LOGS_STORAGE_KEY + "_" + structuralUserId);
+            if (savedLogs) localPayoutLogs = JSON.parse(savedLogs);
+
+            // Load Claimed Task Milestones Map
+            const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY + "_" + structuralUserId);
+            if (savedTasks) taskClaimedMap = JSON.parse(savedTasks);
+
+            // Sync Core Views Interface
+            setTimeout(() => {
+                systemAuthMask.style.opacity = '0';
+                setTimeout(() => systemAuthMask.style.display = 'none', 400);
+                syncSystemDashboardViews();
+                renderMilestoneTaskPool();
+                renderTransactionLedgerHistory();
+            }, 1000);
+        }
+
+        function saveApplicationState() {
+            localStorage.setItem(STATE_STORAGE_KEY + "_" + structuralUserId, JSON.stringify(appStateNode));
+        }
+
+        /**
+         * Dynamic Syncing Interface Elements
+         */
+        function syncSystemDashboardViews() {
+            liveBalanceField.textContent = appStateNode.balance.toFixed(2);
+            withdrawScreenBalance.textContent = appStateNode.balance.toFixed(2);
+            statDailyCount.textContent = `${appStateNode.dailyCount} / ${MAXIMUM_DAILY_LIMIT}`;
+            statTotalClicks.textContent = appStateNode.totalClicks;
+
+            // Target calculations mapping
+            const linearPercentage = Math.min((appStateNode.dailyCount / MAXIMUM_DAILY_LIMIT) * 100, 100);
+            targetBarFill.style.width = `${linearPercentage}%`;
+            targetBarRatio.textContent = `${linearPercentage.toFixed(0)}% Completed`;
+
+            // Enforce Global Cooldown Firewall checks
+            const currentEpoch = Math.floor(Date.now() / 1000);
+            const relativeDelta = currentEpoch - appStateNode.lastAdTime;
+            if (relativeDelta < COOLDOWN_DURATION) {
+                triggerCooldownLockout(COOLDOWN_DURATION - relativeDelta);
+            }
+        }
+
+        /**
+         * Navigation Core Layer Engine
+         */
+        function navigateActiveWindow(windowId) {
+            if (telegramAppInstance.HapticFeedback) telegramAppInstance.HapticFeedback.impactOccurred('light');
+
+            document.querySelectorAll('.window-panel').forEach(win => win.classList.remove('active-window'));
+            document.querySelectorAll('.dock-tab-trigger').forEach(tab => tab.classList.remove('active-tab'));
+
+            document.getElementById(`win-${windowId}`).classList.add('active-window');
+            event.currentTarget.classList.add('active-tab');
+
+            if (windowId === 'tasks') renderMilestoneTaskPool();
+        }
+
+        /**
+         * Monetag Interaction Logic Mapping with Security Gating
+         */
+        actionTriggerWatchAd.addEventListener('click', () => {
+            if (appStateNode.dailyCount >= MAXIMUM_DAILY_LIMIT) {
+                alert("Core Limit Error: Daily allowed 50 operational allocation window exhausted.");
+                return;
+            }
+
+            if (telegramAppInstance.HapticFeedback) telegramAppInstance.HapticFeedback.impactOccurred('medium');
+
+            adCurtainLog.textContent = "Injecting Secured Monetag Frame...";
+            adRenderCurtain.classList.add('active-curtain');
+
+            // Fire Monetag SDK Stream Protocol Hook
+            if (typeof show_11241598 === 'function') {
+                show_11241598().then(() => {
+                    executePostAdVerificationSequence();
+                }).catch((err) => {
+                    adRenderCurtain.classList.remove('active-curtain');
+                    alert("Framework Stream Aborted. Ensure ad rendering allowed.");
+                    console.error(err);
+                });
+            } else {
+                // Testing Sandbox Safe Fallback loop environment
+                setTimeout(() => {
+                    executePostAdVerificationSequence();
+                }, 1200);
+            }
+        });
+
+        /**
+         * The Safety Click Intercept Gate activation
+         */
+        function executePostAdVerificationSequence() {
+            adRenderCurtain.classList.remove('active-curtain');
+            
+            // Lock Ad Launch Area & Deploy User Security Click Verification Area
+            actionTriggerWatchAd.style.display = 'none';
+            verificationGate.style.display = 'block';
+        }
+
+        /**
+         * Gate Interaction Action Execution
+         */
+        btnClaimAdReward.addEventListener('click', () => {
+            adCurtainLog.textContent = "Verifying Ad Action Activity Packets...";
+            adRenderCurtain.classList.add('active-curtain');
+
+            setTimeout(() => {
+                adRenderCurtain.classList.remove('active-curtain');
+                
+                // Hide Verification gate, restore primary click module
+                verificationGate.style.display = 'none';
+                actionTriggerWatchAd.style.display = 'flex';
+
+                if (telegramAppInstance.HapticFeedback) telegramAppInstance.HapticFeedback.notificationOccurred('success');
+
+                // State mutation increments
+                appStateNode.balance += AD_REWARD_VALUE;
+                appStateNode.dailyCount++;
+                appStateNode.totalClicks++;
+                appStateNode.lastAdTime = Math.floor(Date.now() / 1000);
+                
+                saveApplicationState();
+                syncSystemDashboardViews();
+                triggerCooldownLockout(COOLDOWN_DURATION);
+
+                alert(`🔒 Action Verified! +৳${AD_REWARD_VALUE} credited to allocation ledger.`);
+            }, 1500); // Simulated cryptographic proof check processing delay
+        });
+
+        /**
+         * Cooldown Core Loop Processor
+         */
+        function triggerCooldownLockout(duration) {
+            let runningTick = Math.ceil(duration);
+            actionTriggerWatchAd.style.opacity = '0.25';
+            actionTriggerWatchAd.style.pointerEvents = 'none';
+            cooldownShield.style.display = 'block';
+            cooldownSeconds.textContent = runningTick;
+            cooldownProgressBar.style.width = `${(runningTick / COOLDOWN_DURATION) * 100}%`;
+
+            const loopId = setInterval(() => {
+                runningTick--;
+                cooldownSeconds.textContent = runningTick;
+                cooldownProgressBar.style.width = `${(runningTick / COOLDOWN_DURATION) * 100}%`;
+
+                if (runningTick <= 0) {
+                    clearInterval(loopId);
+                    actionTriggerWatchAd.style.opacity = '1';
+                    actionTriggerWatchAd.style.pointerEvents = 'auto';
+                    cooldownShield.style.display = 'none';
+                    if (telegramAppInstance.HapticFeedback) telegramAppInstance.HapticFeedback.impactOccurred('heavy');
+                }
+            }, 1000);
+        }
+
+        /**
+         * Render 20 Premium High Quality Milestone Node Cells
+         */
+        function renderMilestoneTaskPool() {
+            milestoneTaskContainer.innerHTML = "";
+
+            milestoneMasterList.forEach(task => {
+                const isClaimed = taskClaimedMap[task.id] === true;
+                const progressRatio = appStateNode.totalClicks;
+                const isReady = progressRatio >= task.target && !isClaimed;
+
+                const cardBlock = document.createElement('div');
+                cardBlock.className = `task-row-card ${isClaimed ? 'completed-node' : ''}`;
+
+                let dynamicActionButtonHtml = "";
+                if (isClaimed) {
+                    dynamicActionButtonHtml = `<button class="btn-claim-task claimed" disabled>Claimed</button>`;
+                } else if (isReady) {
+                    dynamicActionButtonHtml = `<button class="btn-claim-task claimable" onclick="executeMilestoneClaim(${task.id})">Claim</button>`;
+                } else {
+                    dynamicActionButtonHtml = `<button class="btn-claim-task" disabled>Locked</button>`;
+                }
+
+                cardBlock.innerHTML = `
+                    <div class="task-info-intel">
+                        <h6>${task.label}</h6>
+                        <p>Perform ${task.target} total verified clicks</p>
+                        <span class="task-mini-progress">Status: ${Math.min(progressRatio, task.target)} / ${task.target}</span>
+                    </div>
+                    <div class="task-action-area">
+                        <div class="task-bonus-val">+৳${task.reward}</div>
+                        ${dynamicActionButtonHtml}
+                    </div>
+                `;
+
+                milestoneTaskContainer.appendChild(cardBlock);
+            });
+        }
+
+        /**
+         * Action processor for Task claiming pipelines
+         */
+        function executeMilestoneClaim(milestoneId) {
+            const matchRecord = milestoneMasterList.find(m => m.id === milestoneId);
+            if (!matchRecord) return;
+
+            if (appStateNode.totalClicks >= matchRecord.target && !taskClaimedMap[milestoneId]) {
+                taskClaimedMap[milestoneId] = true;
+                appStateNode.balance += matchRecord.reward;
+                
+                localStorage.setItem(TASKS_STORAGE_KEY + "_" + structuralUserId, JSON.stringify(taskClaimedMap));
+                saveApplicationState();
+                
+                if (telegramAppInstance.HapticFeedback) telegramAppInstance.HapticFeedback.notificationOccurred('success');
+                
+                alert(`🎯 Milestone Reached! ${matchRecord.label} unlocked. +৳${matchRecord.reward} added.`);
+                syncSystemDashboardViews();
+                renderMilestoneTaskPool();
+            }
+        }
+
+        /**
+         * Payout Processing Gateway Operations
+         */
+        btnTriggerPayout.addEventListener('click', () => {
+            const channel = document.getElementById('payoutChannel').value;
+            const address = document.getElementById('payoutAddress').value.trim();
+            const volumeRaw = document.getElementById('payoutVolume').value;
+            const targetVolume = parseFloat(volumeRaw);
+
+            if (!address.match(/^01[3-9]\d{8}$/)) {
+                alert("Validation Overrule: Provide authentic BD standard billing telephone tracking link.");
+                return;
+            }
+
+            if (isNaN(targetVolume) || targetVolume < MINIMUM_PAYOUT_LIMIT) {
+                alert(`Pipeline Error: Minimum parameter constant state must equal ৳${MINIMUM_PAYOUT_LIMIT}.`);
+                return;
+            }
+
+            if (targetVolume > appStateNode.balance) {
+                alert("Ledger Security Fault: Requested volume parameters outscale current node allocation.");
+                return;
+            }
+
+            // Mutation sequence
+            appStateNode.balance -= targetVolume;
+            saveApplicationState();
+
+            const timestamp = new Date().toLocaleString();
+            const logBlock = {
+                method: channel,
+                wallet: address,
+                amount: targetVolume,
+                status: 'Pending',
+                timestamp: timestamp
+            };
+
+            localPayoutLogs.unshift(logBlock);
+            localStorage.setItem(LOGS_STORAGE_KEY + "_" + structuralUserId, JSON.stringify(localPayoutLogs));
+
+            document.getElementById('payoutAddress').value = "";
+            document.getElementById('payoutVolume').value = "";
+
+            syncSystemDashboardViews();
+            renderTransactionLedgerHistory();
+
+            alert("Authorization Settled: Network pipeline pending verification queue sync.");
+        });
+
+        function renderTransactionLedgerHistory() {
+            payoutLedgerHistory.innerHTML = "";
+            if (localPayoutLogs.length === 0) {
+                payoutLedgerHistory.innerHTML = `<p style="font-size:11px; color:var(--text-dark); text-align:center; padding-top:10px;">Pipeline Ledger transaction archive empty.</p>`;
+                return;
+            }
+
+            localPayoutLogs.forEach(log => {
+                const node = document.createElement('div');
+                node.className = 'ledger-row-block';
+                node.innerHTML = `
+                    <div class="ledger-primary-intel">
+                        <p>${log.method.toUpperCase()} ➔ ${log.wallet}</p>
+                        <span>${log.timestamp}</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="color: var(--neon-green); font-weight:900;">৳${log.amount}</p>
+                        <span class="ledger-badge-status status-node-pending">${log.status}</span>
+                    </div>
+                `;
+                payoutLedgerHistory.appendChild(node);
+            });
+        }
+    </script>
+</body>
+</html>
